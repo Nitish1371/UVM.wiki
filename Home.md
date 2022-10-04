@@ -1,3 +1,3 @@
 # semaphore  
-### method  
+## method  
 ### new
