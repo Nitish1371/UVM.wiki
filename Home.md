@@ -28,7 +28,7 @@ If a semaphore is not created properly it returns null.
 
 > Key count is the value that is initially given to the semaphore. If wanted, one can also increase the keys in semaphore by putting more keys (using put() method) into semaphore than the removed number of keys.  
 
----------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------
 ### 2-get()  
 
 get() is used to get specified number of keys from the semaphore.  
@@ -187,3 +187,4 @@ This code helps in understanding how to use try_get() method and what makes it d
 
 **Github lab link:**  
 **Github logfile link:**  
+--------------------------------------------------------------------------------------------------------------------------------------------------
