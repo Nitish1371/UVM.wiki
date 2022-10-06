@@ -28,6 +28,7 @@ If a semaphore is not created properly it returns null.
 
 > Key count is the value that is initially given to the semaphore. If wanted, one can also increase the keys in semaphore by putting more keys (using put() method) into semaphore than the removed number of keys.  
 
+---------------------------------------------------------------------------------------------------------------------------
 ### 2-get()  
 
 get() is used to get specified number of keys from the semaphore.  
@@ -40,6 +41,8 @@ By default, m=1.
 
 > If the keys are not available for a thread/process(i.e., if any other thread/process is using the keys of semaphore), it will wait till the keys get back to the semaphore and then executes it's action.  
 
+--------------------------------------------------------------------------------------------------------------------------------
+
 ### 3-put()
 
 This method is used to return it's keys to the semaphore.  
@@ -49,16 +52,75 @@ This method is used to return it's keys to the semaphore.
 `semaphore_name.put(k);`
 
 By default, k=1.  
-
+ 
+-------------------------------------------------------------------------------------
 **Example:** 
  
 Below is the example of how to create a handle of semaphore and keys in it and how to get and put keys into the semaphore using the above mentioned methods.
 
 **Code snippet:**  
+  
 In the below example we try to find what would happen if a process returns only some of the keys it procured and put the remaining later.  
 
 ```
+  module semaphore_example_1;
+ 
+     semaphore sem=new(6);
+ 
+     initial begin
+        $display("In first initial block At time=[%0t] ",$time);
+        sem.get(4);
+        $display("Thread 1:Accessing 4 keys from semaphore At time=[%0t] ",$time);
+        #5;
+        sem.put(4);
+        $display("Thread 1:Done using 4 keys At time=[%0t] ",$time);
+     end
+ 
+     initial begin
+        $display("In second initial block At time=[%0t] ",$time);
+        sem.get(2);
+        $display("Thread 2:Accessing 2 keys from semaphore At time=[%0t] ",$time);
+        #10;
+        sem.put(2);
+        $display("Thread 2:Done using 2 keys At time=[%0t] ",$time);
+     end
+ 
+  endmodule
+```
 
+**Example-2:**  
+
+**code snippet:**  
+
+In below code we try to explain what happen if we try to get more key than the available key 
+
+```
+  module semaphore_exm_2;
+ 
+     semaphore sem=new(6);
+ 
+     initial begin
+        $display("In first initial block At time=[%0t]",$time);
+        sem.get(4);
+        $display("Thread 1:Accessing 4 keys from semaphore  At time=[%0t]",$time);
+        #5;
+        sem.put(2);
+        $display("Thread 1:Done using 2 keys  At time=[%0t]",$time);
+        #20;
+        $display("Thread 1:Done using the other 2 keys  At time=[%0t]",$time);
+     end
+ 
+     initial begin
+        $display("In second initial block  At time=[%0t]",$time);
+        sem.get(5);
+        $display("Thread 2:Accessing 5 keys from semaphore  At time=[%0t]",$time);
+        #10;
+        sem.put(5);
+        $display("Thread 2:Done using 5 keys  At time=[%0t]",$time);
+    end
+ 
+  endmodule
+```
 ### 4-try_get() 
 
 This method is also used to get specified number of keys from the semaphore. But unlike get() method, if keys are unavailable it will not wait and returns 0 and the next step executes.  
