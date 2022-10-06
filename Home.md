@@ -86,7 +86,11 @@ In the below example we try to find what would happen if a process returns only 
      end
  
   endmodule
-```
+``` 
+**Output:**  
+
+**Github lab link:**  
+**Githhub logfile link:**  
 
 **Example-2:**  
 
@@ -120,7 +124,13 @@ In below code we try to explain what happen if we try to get more key than the a
     end
  
   endmodule
-```
+```  
+**Output:**  
+
+**Github lab link:**  
+**Github logfile link:**  
+
+----------------------------------------------------------------------------------------------------------------------------------
 ### 4-try_get() 
 
 This method is also used to get specified number of keys from the semaphore. But unlike get() method, if keys are unavailable it will not wait and returns 0 and the next step executes.  
