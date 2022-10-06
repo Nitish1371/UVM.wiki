@@ -10,12 +10,12 @@ Now we'll see how to use semaphores in System Verilog.
 
 ## Methods:  
 Semaphore is a built-in class that provides the following methods:  
-1. new()
-2. get()
-3. put()
-4. try_get()  
+I. new()
+II. get()
+III. put()
+IV. try_get()  
 
-### 1-new() :  
+### I-new() :  
 This method is used to create a semaphore with particular number of keys.
 
 **Syntax:**  
@@ -29,7 +29,7 @@ If a semaphore is not created properly it returns null.
 > Key count is the value that is initially given to the semaphore. If wanted, one can also increase the keys in semaphore by putting more keys (using put() method) into semaphore than the removed number of keys.  
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------
-### 2-get()  
+### II-get()  
 
 get() is used to get specified number of keys from the semaphore.  
 
@@ -43,7 +43,7 @@ By default, m=1.
 
 --------------------------------------------------------------------------------------------------------------------------------
 
-### 3-put()
+### III-put()
 
 This method is used to return it's keys to the semaphore.  
 
@@ -131,7 +131,7 @@ In below code we try to explain what happen if we try to get more key than the a
 **Github logfile link:**  
 
 ----------------------------------------------------------------------------------------------------------------------------------
-### 4-try_get() 
+### IV-try_get() 
 
 This method is also used to get specified number of keys from the semaphore. But unlike get() method, if keys are unavailable it will not wait and returns 0 and the next step executes.  
 
