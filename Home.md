@@ -9,11 +9,16 @@ Now we'll see how to use semaphores in System Verilog.
 `semaphore semaphore_name;`   
 
 ## Methods:  
-Semaphore is a built-in class that provides the following methods:  
-I. new()
-II. get()
-III. put()
-IV. try_get()  
+Semaphore is a built-in class that provides the following methods: 
+
+![semaphore method drawio](https://user-images.githubusercontent.com/110447489/194394864-a1d2b037-87d2-436c-abdb-2d5396738fef.png)  
+    
+          Fig -
+ 
+I. new()  
+II. get()  
+III. put()  
+IV. try_get()    
 
 ### I-new() :  
 This method is used to create a semaphore with particular number of keys.
@@ -188,4 +193,30 @@ This code helps in understanding how to use try_get() method and what makes it d
 **Github lab link:**  
 **Github logfile link:**  
 
-----------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------  
+
+# Scope Resolution Operator  
+ 
+Scope Resolution operator is denoted as :: It is used to refer an identifier within the scope of the class. Left side of an scope resolution operator must be class type name, package name, coverage name, typedef name  and right hand side should be like variable name or any method name(task/function).  
+
+In SystemVerilog scope resolution operator (::) being used in following cases:-  
+
+**1-Defining class method outside the class**  
+
+With the help of scope resolution operator we can define the class function/task outside the class 
+
+**2-Accessing Static methods**  
+
+A static member of the class is accessed outside the class by using class resolution operator  
+
+**3- Using Package parameter accessing without importing in module**   
+
+Without importing the package we can access the parameter of package inside the module with help of the scope resolution operetor  
+
+**4-Avoid namespace collision**  
+
+If the package or class properties and module variable is same then with help of scope resolution operator we can differentiate both eaisly.  
+ 
+  
+ 
+
