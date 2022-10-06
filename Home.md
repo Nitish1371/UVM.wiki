@@ -48,7 +48,16 @@ This method is used to return it's keys to the semaphore.
 
 `semaphore_name.put(k);`
 
-By default, k=1.
+By default, k=1.  
+
+**Example:** 
+ 
+Below is the example of how to create a handle of semaphore and keys in it and how to get and put keys into the semaphore using the above mentioned methods.
+
+**Code snippet:**  
+In the below example we try to find what would happen if a process returns only some of the keys it procured and put the remaining later.  
+
+```
 
 ### 4-try_get() 
 
