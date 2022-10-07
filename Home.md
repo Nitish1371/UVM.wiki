@@ -9,16 +9,11 @@ Now we'll see how to use semaphores in System Verilog.
 `semaphore semaphore_name;`   
 
 ## Methods:  
-Semaphore is a built-in class that provides the following methods: 
-
-![semaphore method drawio](https://user-images.githubusercontent.com/110447489/194394864-a1d2b037-87d2-436c-abdb-2d5396738fef.png)  
-    
-          Fig -
- 
-I. new()  
-II. get()  
-III. put()  
-IV. try_get()    
+Semaphore is a built-in class that provides the following methods:  
+I. new()
+II. get()
+III. put()
+IV. try_get()  
 
 ### I-new() :  
 This method is used to create a semaphore with particular number of keys.
@@ -72,25 +67,25 @@ In the below example we try to find what would happen if a process returns only 
  
      semaphore sem=new(6);
  
-     initial begin
+     initial begin :BEGIN_I
         $display("In first initial block At time=[%0t] ",$time);
         sem.get(4);
         $display("Thread 1:Accessing 4 keys from semaphore At time=[%0t] ",$time);
         #5;
         sem.put(4);
         $display("Thread 1:Done using 4 keys At time=[%0t] ",$time);
-     end
+     end :BEGIN_I
  
-     initial begin
+     initial begin :BEGIN_II
         $display("In second initial block At time=[%0t] ",$time);
         sem.get(2);
         $display("Thread 2:Accessing 2 keys from semaphore At time=[%0t] ",$time);
         #10;
         sem.put(2);
         $display("Thread 2:Done using 2 keys At time=[%0t] ",$time);
-     end
+     end :BEGIN_II
  
-  endmodule
+  endmodule :semaphore_example_1
 ``` 
 **Output:**  
 
@@ -108,7 +103,7 @@ In below code we try to explain what happen if we try to get more key than the a
  
      semaphore sem=new(6);
  
-     initial begin
+     initial begin :BEGIN_I
         $display("In first initial block At time=[%0t]",$time);
         sem.get(4);
         $display("Thread 1:Accessing 4 keys from semaphore  At time=[%0t]",$time);
@@ -117,18 +112,18 @@ In below code we try to explain what happen if we try to get more key than the a
         $display("Thread 1:Done using 2 keys  At time=[%0t]",$time);
         #20;
         $display("Thread 1:Done using the other 2 keys  At time=[%0t]",$time);
-     end
+     end :BEGIN_I
  
-     initial begin
+     initial begin :BEGIN_II
         $display("In second initial block  At time=[%0t]",$time);
         sem.get(5);
         $display("Thread 2:Accessing 5 keys from semaphore  At time=[%0t]",$time);
         #10;
         sem.put(5);
         $display("Thread 2:Done using 5 keys  At time=[%0t]",$time);
-    end
+    end :BEGIN_II
  
-  endmodule
+  endmodule :semaphore_exm_2
 ```  
 **Output:**  
 
@@ -158,20 +153,20 @@ This code helps in understanding how to use try_get() method and what makes it d
  
      semaphore car_key = new(1);
  
-     initial begin
+     initial begin :BEGIN_I
  
         fork
  
-         begin
+         begin :BEGIN_I_FORK
             $display("person A Waiting for car, time=%0t", $time);
             car_key.get(1);
             $display("person A Got the car, time=%0t", $time);
             #10;
             car_key.put(1);
             $display("person A Returning back car, time=%0t", $time);
-         end
+         end :BEGIN_I_FORK
  
-         begin
+         begin :BEGIN_II_FORK
             #1;
             $display("person B Waiting for car, time=%0t", $time);
             void'(car_key.try_get(1));
@@ -179,11 +174,11 @@ This code helps in understanding how to use try_get() method and what makes it d
             #10;
             car_key.put(1);
             $display("person B Returning back car, time=%0t", $time);
-         end
+         end :BEGIN_II_FORK
  
        join
  
-    end
+    end :BEGIN_I
  
   endmodule:semaphore_exa_get_try
 ```  
@@ -193,30 +188,4 @@ This code helps in understanding how to use try_get() method and what makes it d
 **Github lab link:**  
 **Github logfile link:**  
 
-----------------------------------------------------------------------------------------------------------------  
-
-# Scope Resolution Operator  
- 
-Scope Resolution operator is denoted as :: It is used to refer an identifier within the scope of the class. Left side of an scope resolution operator must be class type name, package name, coverage name, typedef name  and right hand side should be like variable name or any method name(task/function).  
-
-In SystemVerilog scope resolution operator (::) being used in following cases:-  
-
-**1-Defining class method outside the class**  
-
-With the help of scope resolution operator we can define the class function/task outside the class 
-
-**2-Accessing Static methods**  
-
-A static member of the class is accessed outside the class by using class resolution operator  
-
-**3- Using Package parameter accessing without importing in module**   
-
-Without importing the package we can access the parameter of package inside the module with help of the scope resolution operetor  
-
-**4-Avoid namespace collision**  
-
-If the package or class properties and module variable is same then with help of scope resolution operator we can differentiate both eaisly.  
- 
-  
- 
-
+----------------------------------------------------------------------------------------------------------------
