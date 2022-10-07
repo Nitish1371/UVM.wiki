@@ -10,10 +10,13 @@ Now we'll see how to use semaphores in System Verilog.
 
 ## Methods:  
 Semaphore is a built-in class that provides the following methods:  
-I. new()
-II. get()
-III. put()
-IV. try_get()  
+
+![semaphore method drawio](https://user-images.githubusercontent.com/110447489/194543557-971464cd-a7ac-42b8-8f5e-6d606652a2ec.png)
+
+I. new()  
+II. get()  
+III. put()  
+IV. try_get()    
 
 ### I-new() :  
 This method is used to create a semaphore with particular number of keys.
@@ -206,19 +209,19 @@ Scope Resolution operator is denoted as :: It is used to refer an identifier wit
 
 In SystemVerilog, Scope resolution operator (::) being used in following cases :  
 
-1**Defining Extern class methods**  
+**1.Defining Extern class methods**  
 
 With help of scope resolution operator we can define a class method outside the body of class  
 
-2**Accessing Static methods/properties**  
+**2.Accessing Static methods/properties**  
 
 Static member of the class is accessed outside of the class by using scope resolution operator  
 
-3**Package parameter accessing without import in module**  
+**3.Package parameter accessing without import in module**  
 
 Without importing package we can accessed the package parameter here by using scope resolution operator  
 
-4**To avoid name Space Collision**  
+**4.To avoid name Space Collision**  
 
 If the package or class properties and module variable is same then with help of scope resolution we can differentiate both  
  
