@@ -89,6 +89,10 @@ In the below example we try to find what would happen if a process returns only 
 ``` 
 **Output:**  
 
+![sema1 drawio](https://user-images.githubusercontent.com/110447489/194524979-78eb7194-8049-4f7c-9cba-348b472956fe.png)
+
+
+
 **Github lab link:**  
 **Githhub logfile link:**  
 
@@ -111,7 +115,7 @@ In below code we try to explain what happen if we try to get more key than the a
         sem.put(2);
         $display("Thread 1:Done using 2 keys  At time=[%0t]",$time);
         #20;
-        $display("Thread 1:Done using the other 2 keys  At time=[%0t]",$time);
+        $display("Thread 1:Still using the remaining 2 keys  At time=[%0t]",$time);
      end :BEGIN_I
  
      initial begin :BEGIN_II
@@ -126,6 +130,10 @@ In below code we try to explain what happen if we try to get more key than the a
   endmodule :semaphore_exm_2
 ```  
 **Output:**  
+
+![sema2_1-Page-2 drawio](https://user-images.githubusercontent.com/110447489/194525639-cd05f923-b415-4d45-897b-52ae4e80b0dd.png)
+
+
 
 **Github lab link:**  
 **Github logfile link:**  
@@ -184,6 +192,9 @@ This code helps in understanding how to use try_get() method and what makes it d
 ```  
 
 **Output:**  
+
+![sema3-Page-3 drawio](https://user-images.githubusercontent.com/110447489/194525059-95e9264a-cf5f-4643-bd03-0458bff8f58a.png)
+
 
 **Github lab link:**  
 **Github logfile link:**  
