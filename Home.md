@@ -213,17 +213,125 @@ In SystemVerilog, Scope resolution operator (::) being used in following cases :
 
 With help of scope resolution operator we can define a class method outside the body of class  
 
+**Code snippet :**  
+
+```
+ class my_class;
+  
+      int a=5;
+      int b=10;
+  
+      extern function void sum();
+      extern function void sub();
+  
+   endclass:my_class
+ 
+      function void my_class::sum();
+         int result1;
+         result1=a+b;
+         $display("After summation the result1 is =%0d",result1);
+      endfunction
+ 
+      function void my_class::sub();
+         int result2;
+         result2=b-a;
+         $display("After subsration the result2 is =%0d",result2);
+      endfunction
+ 
+   module extern_exm;
+ 
+      initial begin:BEGIN_I
+          my_class A1;
+          A1=new();
+          A1.sum();
+          A1.sub();
+      end:BEGIN_I
+ 
+   endmodule:extern_exm
+```  
+
+
 **2.Accessing Static methods/properties**  
 
 Static member of the class is accessed outside of the class by using scope resolution operator  
 
+**Code snippet :**  
+
+```
+ class my_class;
+     
+     int a;
+     static int b;
+ 
+     function void display();
+        $display("value of a=%0d",a);
+        $display("value of b=%0d",b);
+     endfunction
+ 
+  endclass:my_class
+ 
+  module static_exm;
+ 
+     initial begin:BEGIN_I
+         my_class A1;
+         A1 =new();
+         A1.a=10;
+         $display("Using the scope resolution operator we can access the static properties");
+         my_class::b=20;   
+         A1.display();
+     end:BEGIN_I
+ 
+ endmodule:static_exm  
+```
+
+ 
 **3.Package parameter accessing without import in module**  
 
-Without importing package we can accessed the package parameter here by using scope resolution operator  
+Without importing package we can accessed the package parameter here by using scope resolution operator 
+
+**Code snippet :** 
+```
+ package my_pkg;
+     int a= 5;
+ endpackage:my_pkg
+ 
+ module pkg_exm;
+ 
+    int b;
+ 
+    initial begin:BEGIN_I
+       b=my_pkg::a;      
+       $display("Assining the value of a (properties of package) into b without importing package");
+       $display("b=%0d",b);
+    end:BEGIN_I
+ 
+ endmodule:pkg_exm  
+```
 
 **4.To avoid name Space Collision**  
 
 If the package or class properties and module variable is same then with help of scope resolution we can differentiate both  
+
+**Code snippet :**  
+```
+ package my_pkg;
+    int a=5;
+ endpackage :my_pkg
+ 
+ module pkg_exm;
+    int a=10;
+    int b=20;
+    int c,d;
+ 
+    initial begin:BEGIN_I
+        $display("value a (package parameter) =%0d and  value of a (module variable)=%0d",my_pkg::a,a);
+        c =my_pkg::a+b;
+        d=a+b;
+        $display("value c=%0d",c);
+        $display("value d=%0d",d);
+    end:BEGIN_I
+ 
+ endmodule:pkg_exm
  
 
 
