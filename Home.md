@@ -188,4 +188,29 @@ This code helps in understanding how to use try_get() method and what makes it d
 **Github lab link:**  
 **Github logfile link:**  
 
-----------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------  
+# Scope Resolution Operator  
+
+Scope Resolution operator is denoted as :: It is used to refer an identifier within the scope of the class. Left side of an scope resolution operator must be class type name, package name, typedef name  and right hand side should be like variable name of any method name(task/function).  
+
+In SystemVerilog, Scope resolution operator (::) being used in following cases :  
+
+1**Defining Extern class methods**  
+
+With help of scope resolution operator we can define a class method outside the body of class  
+
+2**Accessing Static methods/properties**  
+
+Static member of the class is accessed outside of the class by using scope resolution operator  
+
+3**Package parameter accessing without import in module**  
+
+Without importing package we can accessed the package parameter here by using scope resolution operator  
+
+4**To avoid name Space Collision**  
+
+If the package or class properties and module variable is same then with help of scope resolution we can differentiate both  
+ 
+
+
+
