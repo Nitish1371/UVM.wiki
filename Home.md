@@ -249,6 +249,10 @@ With help of scope resolution operator we can define a class method outside the 
  
    endmodule:extern_exm
 ```  
+**Output :**  
+
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/110447489/194688932-c4dbc788-3a26-40f7-9e61-d215b117dc72.png)
+
 
 
 **2.Accessing Static methods/properties**  
@@ -282,7 +286,12 @@ Static member of the class is accessed outside of the class by using scope resol
      end:BEGIN_I
  
  endmodule:static_exm  
-```
+```  
+
+**Output :** 
+
+![static-Page-4 drawio](https://user-images.githubusercontent.com/110447489/194688949-42346a73-b71f-4437-b9ba-a003bd2077bb.png)
+
 
  
 **3.Package parameter accessing without import in module**  
@@ -308,6 +317,11 @@ Without importing package we can accessed the package parameter here by using sc
  endmodule:pkg_exm  
 ```
 
+**Output :**  
+
+![pkg-Page-2 drawio](https://user-images.githubusercontent.com/110447489/194688967-47beabbc-deed-4fe6-a993-3e7b4864f280.png)
+
+
 **4.To avoid name Space Collision**  
 
 If the package or class properties and module variable is same then with help of scope resolution we can differentiate both  
@@ -332,7 +346,11 @@ If the package or class properties and module variable is same then with help of
     end:BEGIN_I
  
  endmodule:pkg_exm
- 
+ ```  
+
+**Output :**  
+
+![avoid-Page-3 drawio](https://user-images.githubusercontent.com/110447489/194688980-045f4573-ca0d-422c-94ac-7c0ab5ea3499.png)
 
 
 
