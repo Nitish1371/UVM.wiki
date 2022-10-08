@@ -91,7 +91,7 @@ In the below example we try to find what would happen if a process returns only 
   endmodule :semaphore_example_1
 ``` 
 **Output:**  
-On above code we create 6 key. At a 0ns time in process-1 get 4 keys from semaphore and in process-2 get 2 keys.Then after time 5ns in process-1 we put 4 keys in semaphore and at time 10ns process-2 put 2 keys in semaphore. 
+On above code we create 6 key. At a 0ns time in process-1 get 4 keys from semaphore and in process-2 get 2 keys.Then after time 5ns in process-1 we put 4 keys in semaphore and at time 10ns process-2 put 2 keys in semaphore.   
 
 
 ![sema1 drawio](https://user-images.githubusercontent.com/110447489/194524979-78eb7194-8049-4f7c-9cba-348b472956fe.png)
@@ -136,10 +136,11 @@ In below code we try to explain what happen if we try to get more key than the a
 ```  
 **Output:**  
 
-![sema2_1-Page-2 drawio](https://user-images.githubusercontent.com/110447489/194525639-cd05f923-b415-4d45-897b-52ae4e80b0dd.png)
-
 On above code we create 6 keys. At time 0ns process-1 get 4 keys from semaphore and process-2 try to get 5 key from semaphore but at a time only 2 keys are available so it block the next statement until 5 keys are available in semaphore. Then at 5ns time process-1 put 2 keys in semaphore and at time 4 keys are available in semaphore so process-2 again wait. At a 25ns time process-1 still using keys and process-1 is end but in semaphore only 4 keys are
 available so process-2 can not be execute.  
+
+![sema2_1-Page-2 drawio](https://user-images.githubusercontent.com/110447489/194525639-cd05f923-b415-4d45-897b-52ae4e80b0dd.png)
+
 
 **Github lab link:**  
 **Github logfile link:**  
@@ -199,9 +200,10 @@ This code helps in understanding how to use try_get() method and what makes it d
 
 **Output:**  
 
-![sema3-Page-3 drawio](https://user-images.githubusercontent.com/110447489/194525059-95e9264a-cf5f-4643-bd03-0458bff8f58a.png)
-
 On above code we create a 1 key. At time 0ns person A waiting for key and get a key from semaphore. At 1ns time person B waiting for key and 1ns there no key in semphore but here use try_get methos so it do not block the next statement so at 1ns it display person B Got the car.At the 10ns time in process-1 put the key and dispaly Person A returning back car.At 11ns time in process-2 put the key and display person B returning back car.  
+
+
+![sema3-Page-3 drawio](https://user-images.githubusercontent.com/110447489/194525059-95e9264a-cf5f-4643-bd03-0458bff8f58a.png)
 
 **Github lab link:**  
 **Github logfile link:**  
@@ -255,10 +257,11 @@ With help of scope resolution operator we can define a class method outside the 
 ```  
 **Output :**  
 
-![Untitled Diagram drawio](https://user-images.githubusercontent.com/110447489/194688932-c4dbc788-3a26-40f7-9e61-d215b117dc72.png)
-
 On above code with help of scope resolution operator we define sum and sub class function outside the class
 so and inside module after  create the object we access the both method then he display result1= 15 and result2=5  
+
+![Untitled Diagram drawio](https://user-images.githubusercontent.com/110447489/194688932-c4dbc788-3a26-40f7-9e61-d215b117dc72.png)
+
 
 **2.Accessing Static methods/properties**  
 
@@ -295,9 +298,11 @@ Static member of the class is accessed outside of the class by using scope resol
 
 **Output :** 
 
+On above code with help of scope resolution operator we access the static properties (b) of class inside the module in module is assign the value of  a and b both so it display value of a=10 and value of b=20  
+
 ![static-Page-4 drawio](https://user-images.githubusercontent.com/110447489/194688949-42346a73-b71f-4437-b9ba-a003bd2077bb.png)
 
-On above code with help of scope resolution operator we access the static properties (b) of class inside the module in module is assign the value of  a and b both so it display value of a=10 and value of b=20
+
 
  
 **3.Package parameter accessing without import in module**  
@@ -325,9 +330,11 @@ Without importing package we can accessed the package parameter here by using sc
 
 **Output :**  
 
+On above code we access the package properties inside the module without importing the package with help of scope resolution operator here package properties a assign into b so it display b=5
+
 ![pkg-Page-2 drawio](https://user-images.githubusercontent.com/110447489/194688967-47beabbc-deed-4fe6-a993-3e7b4864f280.png)
 
-On above code we access the package properties inside the module without importing the package with help of scope resolution operator here package properties a assign into b so it display b=5
+
 
 **4.To avoid name Space Collision**  
 
@@ -357,8 +364,9 @@ If the package or class properties and module variable is same then with help of
 
 **Output :**  
 
+On the above code we display the value of a =5 which is define in package without importing and value of a=10 which is define in module and we assign the sum of a and b into c where a is package properties  and assign sum of a and b into d where a is module variable  
+
 ![avoid-Page-3 drawio](https://user-images.githubusercontent.com/110447489/194688980-045f4573-ca0d-422c-94ac-7c0ab5ea3499.png)
 
-On the above code we display the value of a =5 which is define in package without importing and value of a=10 which is define in module and we assign the sum of a and b into c where a is package properties  and assign sum of a and b into d where a is module variable
 
 
