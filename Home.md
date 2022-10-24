@@ -1,1 +1,15 @@
-H
+# UVM Introduction:  
+### What is UVM ?  
+UVM is a methodology based on SystemVerilog language and is not a language on its own. It is a standardized methodology that defines several best practices in verification to enable efficiency in terms of reuse and is also currently part of IEEE 1800.2 working group. UVM consists of a defined methodology in terms of architecting testbenches and test cases  and also comes with a  library of classes that helps in building efficient constrained random testbenches easily.The Universal Verification Methodology (UVM) consists of class libraries needed for the development of well constructed, reusable SystemVerilog based Verification environment.
+In simple words, UVM consists of a set of base classes with methods defined in it, the SystemVerilog verification environment can be developed by extending these base classes.
+Now on will refer the UVM base classes as UVM Classes.  
+
+### What is the advantage of UVM based testbench over System Verilog based testbench?   
+A simple analogy:
+
+System Verilog based TB: You are asked to build a house from scratch, not much of tools are provided to you to build the house. You will build the tools first and then start building the house. You probably would have put in lot of effort to make the whole thing work. But you have the flexibility to use those tools to build other houses or develop new tools depending on your need. You will struggle to build larger houses though, not that it is impossible.
+
+UVM based TB: You are again asked to build a similar house from scratch, and you are provided with not just the basic tools but some are quite sophisticated too.. You effortlessly build the house.  
+
+Note that both the houses could be equally good in terms of quality and strength but the effort you put in for the latter house is very minimal. This, however, is subjective and and many might still prefer SV based TB since they have more controllability over it and that they have the flexibility to develop necessary verification infrastructure/ libraries based on their taste and requirement.   
+The idea behind UVM is to enhance flexibility and reuse code so that the same Testbench can be configured in different ways to build different components, and provide different stimulus.
