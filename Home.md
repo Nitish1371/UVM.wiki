@@ -1,6 +1,6 @@
 # UVM Introduction:  
 ### What is UVM ?  
-UVM is a methodology based on SystemVerilog language and is not a language on its own. It is a standardized methodology that defines several best practices in verification to enable efficiency in terms of reuse and is also currently part of IEEE 1800.2 working group. UVM consists of a defined methodology in terms of architecting testbenches and test cases  and also comes with a  library of classes that helps in building efficient constrained random testbenches easily.The Universal Verification Methodology (UVM) consists of class libraries needed for the development of well constructed, reusable SystemVerilog based Verification environment.
+Universal Verification Methodology (UVM) is a methodology based on SystemVerilog language and is not a language on its own. It is a standardized methodology that defines several best practices in verification to enable efficiency in terms of reuse and is also currently part of IEEE 1800.2 working group. UVM consists of a defined methodology in terms of architecting testbenches and test cases  and also comes with a  library of classes that helps in building efficient constrained random testbenches easily.The UVM consists of class libraries needed for the development of well constructed, reusable SystemVerilog based Verification environment.
 In simple words, UVM consists of a set of base classes with methods defined in it, the SystemVerilog verification environment can be developed by extending these base classes.
 Now on will refer the UVM base classes as UVM Classes.  
 
