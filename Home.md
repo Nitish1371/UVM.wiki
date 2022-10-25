@@ -33,7 +33,8 @@ There are several components are within this diagram.
 and any assertion are passed in top module of the design.  
 2. **UVM_Test**:The UVM Test is the top-level UVM Component in the UVM Testbench. .Test contains environment and other configuration properties. Test is written by extending uvm_test. 
 3. **UVM_Environment**: UVM_Environment consist of UVM Agents, UVM Scoreboards, or even other UVM Environments. The top-level UVM Environment
-encapsulates all the verification components targeting the DUT.Environment is written by extending uvm_env.
+encapsulates all the verification components targeting the DUT.Environment is written by extending uvm_env.  
+4. **UVM Agent**: Agent is a top class that encapsulates driver, sequencer and monitor in general.The UVM Agent is a hierarchical component that groups together other verification components that are dealing with a specific DUT interface. Driver is written by extending the uvm_driver.
  
 
  
