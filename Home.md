@@ -24,6 +24,18 @@ A simple analogy:
 
 Note that both the houses could be equally good in terms of quality and strength but the effort you put in for the latter house is very minimal. This, however, is subjective and and many might still prefer SV based TB since they have more controllability over it and that they have the flexibility to develop necessary verification infrastructure/ libraries based on their taste and requirement.  
 
+## UVM Testbench Architecture  
+A typical UVM testbench contains several components. First, let’s look at a simple UVM testbench diagram.  
+
+
+There are several components are within this diagram.  
+1. **Top Module**: Top module consists of the test class, DUT and interface. It consists of all verification components
+and any assertion are passed in top module of the design.  
+2. **UVM_Test**:The UVM Test is the top-level UVM Component in the UVM Testbench. .Test contains environment and other configuration properties. Test is written by extending uvm_test. 
+3. **UVM_Environment**: UVM_Environment consist of UVM Agents, UVM Scoreboards, or even other UVM Environments. The top-level UVM Environment
+encapsulates all the verification components targeting the DUT.Environment is written by extending uvm_env.
+ 
+
  
   
 
