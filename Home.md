@@ -34,7 +34,16 @@ and any assertion are passed in top module of the design.
 2. **UVM_Test**:The UVM Test is the top-level UVM Component in the UVM Testbench. .Test contains environment and other configuration properties. Test is written by extending uvm_test. 
 3. **UVM_Environment**: UVM_Environment consist of UVM Agents, UVM Scoreboards, or even other UVM Environments. The top-level UVM Environment
 encapsulates all the verification components targeting the DUT.Environment is written by extending uvm_env.  
-4. **UVM Agent**: Agent is a top class that encapsulates driver, sequencer and monitor in general.The UVM Agent is a hierarchical component that groups together other verification components that are dealing with a specific DUT interface. Driver is written by extending the uvm_driver.
+4. **UVM Agent**: Agent is a top class that encapsulates driver, sequencer and monitor in general.The UVM Agent is a hierarchical component that groups together other verification components that are dealing with a specific DUT interface. 
+5. **UVM_Sequencer**: Sequencer generates data transactions to driver.The sequencer govern the flow of request and response sequence items between sequence and the driver via TLM ports.Sequencer is written by extending the uvm_sequencer.  
+6.  **UVM Sequence**: A UVM Sequence is an object that contains a behavior for generating stimulus. Sequences make the main stimuli for verification.  Sequence send data items to sequencer that are created either with constrained random or directed data. Sequence is written by extending the uvm_sequence.  
+7. **UVM Driver**: UVM driver is an active component that drive signals to the interface of the design. Transaction level objects are obtained from the Sequencer and the UVM driver drives them to the DUT through an interface handle. Driver is written by extending the uvm_driver.  
+8. **UVM Monitor**: UVM monitor captures signals from the design interface and translate it into transaction level
+data objects. Active monitor that is present in active agent captures inputs of the design via interface handle
+and send the packets to scoreboard via analysis ports. Passive monitor captures output of the design via
+interface handle and send to scoreboard via analysis port. Uvm monitor is written by extending uvm_monitor.  
+9. **UVM_Scoreboard**: The UVM Scoreboard’s main function is to check the behavior of a certain DUT. The UVM Scoreboard
+usually receives transactions carrying inputs and outputs of the DUT through UVM Agent analysis ports. Scoreboard is written by extending uvm_scoreboard. Active agent and Passive agents are connected to scoreboard via TLM analysis ports and the design functionality and correctness is checked within the scoreboard.
  
 
  
