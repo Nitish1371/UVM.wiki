@@ -27,6 +27,8 @@ Note that both the houses could be equally good in terms of quality and strength
 ## UVM Testbench Architecture  
 A typical UVM testbench contains several components. First, let’s look at a simple UVM testbench diagram.  
 
+![nitish_gif](https://user-images.githubusercontent.com/110447489/198106314-34a0465e-7ec9-40d8-92a3-914191b00ffd.gif)
+
 
 There are several components are within this diagram.  
 1. **Top Module**: Top module consists of the test class, DUT and interface. It consists of all verification components
