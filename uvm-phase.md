@@ -322,6 +322,8 @@ endmodule
 
 ### run_phase  
 
+* run phase has 4 type.  
+1.reset_phase   2.configure_phase   3.main_phase    4.shutdown_phase
 ```
 `include "uvm_macros.svh"
 import uvm_pkg::*;
@@ -362,4 +364,79 @@ endmodule
 # UVM_INFO @ 0: reporter [RNTST] Running test comp...
 # UVM_INFO testbench.sv(17) @ 0: uvm_test_top [comp] Reset Started
 # UVM_INFO testbench.sv(19) @ 10: uvm_test_top [comp] Reset Completed
+``` 
+
+* if we use all type of run_phase in same code then it we executed in proper manner ot how they are write.  
+order is **reset_phase -> configure_phase  ->  main_phase   ->  shutdown_phase**  
+```
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+ 
+ 
+class comp extends uvm_component;
+  `uvm_component_utils(comp)
+  
+ 
+  function new(string path = "comp", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  task reset_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    `uvm_info("comp","Reset Started", UVM_NONE);
+     #10;
+    `uvm_info("comp","Reset Completed", UVM_NONE);
+    phase.drop_objection(this);
+  endtask
+  
+  task main_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    `uvm_info("mon", " Main Phase Started", UVM_NONE);
+    #100;
+    `uvm_info("mon", " Main Phase Ended", UVM_NONE);
+    phase.drop_objection(this);
+  endtask
+  
+  task configure_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    `uvm_info("mon", " configure Phase Started", UVM_NONE);
+    #100;
+    `uvm_info("mon", " configure Phase Ended", UVM_NONE);
+    phase.drop_objection(this);
+  endtask
+  
+  task shutdown_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    `uvm_info("mon", " shutdown Phase Started", UVM_NONE);
+    #100;
+    `uvm_info("mon", " shutdown Phase Ended", UVM_NONE);
+    phase.drop_objection(this);
+  endtask
+  
+endclass
+ 
+///////////////////////////////////////////////////////////////////////////
+module tb;
+  
+  initial begin
+    run_test("comp");
+  end
+  
+ 
+endmodule
+
+```
+**output**:  
+
+```
+# UVM_INFO @ 0: reporter [RNTST] Running test comp...
+# UVM_INFO testbench.sv(15) @ 0: uvm_test_top [comp] Reset Started
+# UVM_INFO testbench.sv(17) @ 10: uvm_test_top [comp] Reset Completed
+# UVM_INFO testbench.sv(31) @ 10: uvm_test_top [mon]  configure Phase Started
+# UVM_INFO testbench.sv(33) @ 110: uvm_test_top [mon]  configure Phase Ended
+# UVM_INFO testbench.sv(23) @ 110: uvm_test_top [mon]  Main Phase Started
+# UVM_INFO testbench.sv(25) @ 210: uvm_test_top [mon]  Main Phase Ended
+# UVM_INFO testbench.sv(39) @ 210: uvm_test_top [mon]  shutdown Phase Started
+# UVM_INFO testbench.sv(41) @ 310: uvm_test_top [mon]  shutdown Phase Ended
+
 ```
