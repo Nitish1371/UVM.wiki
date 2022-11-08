@@ -319,3 +319,47 @@ endmodule
 # UVM_INFO testbench.sv(64) @ 0: uvm_test_top.e [env] Env Connect Phase Executed
 # UVM_INFO testbench.sv(91) @ 0: uvm_test_top [test] Test Connect Phase Executed
 ```
+
+### run_phase  
+
+```
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+ 
+ 
+class comp extends uvm_component;
+  `uvm_component_utils(comp)
+  
+ 
+  function new(string path = "comp", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  task reset_phase(uvm_phase phase);
+    phase.raise_objection(this);
+    `uvm_info("comp","Reset Started", UVM_NONE);
+     #10;
+    `uvm_info("comp","Reset Completed", UVM_NONE);
+    phase.drop_objection(this);
+  endtask
+  
+  
+endclass
+ 
+///////////////////////////////////////////////////////////////////////////
+module tb;
+  
+  initial begin
+    run_test("comp");
+  end
+  
+ 
+endmodule
+```  
+**output**:  
+
+```
+# UVM_INFO @ 0: reporter [RNTST] Running test comp...
+# UVM_INFO testbench.sv(17) @ 0: uvm_test_top [comp] Reset Started
+# UVM_INFO testbench.sv(19) @ 10: uvm_test_top [comp] Reset Completed
+```
