@@ -323,7 +323,8 @@ endmodule
 ### run_phase  
 
 * run phase has 4 type.  
-1.reset_phase   2.configure_phase   3.main_phase    4.shutdown_phase
+1.reset_phase   2.configure_phase   3.main_phase    4.shutdown_phase  
+* So usually we do not add the objection in all of a component that exist in our environment instead. We use the reason drop objection in a sequences.
 ```
 `include "uvm_macros.svh"
 import uvm_pkg::*;
