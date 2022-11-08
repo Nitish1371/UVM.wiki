@@ -201,3 +201,121 @@ endmodule
 # UVM_INFO testbench.sv(17) @ 0: uvm_test_top.e.drv [driver] Driver Build Phase Executed
 # UVM_INFO testbench.sv(34) @ 0: uvm_test_top.e.mon [monitor] Monitor Build Phase Executed  
 ```
+ ### understanding the execution of connect phase  
+
+bottom-top approch  
+```
+
+`include "uvm_macros.svh"
+import uvm_pkg::*;
+ 
+ 
+ 
+ 
+///////////////////////////////////////////////////////////////
+ 
+class driver extends uvm_driver;
+  `uvm_component_utils(driver) 
+  
+  
+  function new(string path = "test", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    `uvm_info("driver","Driver Connect Phase Executed", UVM_NONE);
+  endfunction
+  
+endclass
+ 
+///////////////////////////////////////////////////////////////
+ 
+class monitor extends uvm_monitor;
+  `uvm_component_utils(monitor) 
+  
+  
+  function new(string path = "monitor", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    `uvm_info("monitor","Monitor Connect Phase Executed", UVM_NONE);   
+  endfunction
+  
+endclass
+ 
+////////////////////////////////////////////////////////////////////////////////////
+ 
+class env extends uvm_env;
+  `uvm_component_utils(env) 
+  
+  driver d;
+  monitor m;
+  
+  function new(string path = "env", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    d = driver::type_id::create("d", this);
+    m = monitor::type_id::create("m", this);
+  endfunction
+  
+  
+  
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    `uvm_info("env","Env Connect Phase Executed", UVM_NONE);
+  endfunction
+  
+endclass
+ 
+ 
+ 
+////////////////////////////////////////////////////////////////////////////////////////
+ 
+class test extends uvm_test;
+  `uvm_component_utils(test)
+  
+  env e;
+  
+  function new(string path = "test", uvm_component parent = null);
+    super.new(path, parent);
+  endfunction
+  
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    e = env::type_id::create("e", this);
+  endfunction
+  
+  
+  
+  function void connect_phase(uvm_phase phase);
+    super.connect_phase(phase);
+    `uvm_info("test","Test Connect Phase Executed", UVM_NONE);
+  endfunction
+  
+endclass
+ 
+///////////////////////////////////////////////////////////////////////////
+module tb;
+  
+  initial begin
+    run_test("test");
+  end
+  
+ 
+endmodule
+
+```
+**output**
+```
+# UVM_INFO @ 0: reporter [RNTST] Running test test...
+# UVM_INFO testbench.sv(20) @ 0: uvm_test_top.e.d [driver] Driver Connect Phase Executed
+# UVM_INFO testbench.sv(37) @ 0: uvm_test_top.e.m [monitor] Monitor Connect Phase Executed
+# UVM_INFO testbench.sv(64) @ 0: uvm_test_top.e [env] Env Connect Phase Executed
+# UVM_INFO testbench.sv(91) @ 0: uvm_test_top [test] Test Connect Phase Executed
+```
