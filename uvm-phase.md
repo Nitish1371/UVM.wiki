@@ -193,8 +193,9 @@ module tb;
   
  
 endmodule
-```  
+``` 
 **output**:  
+```
 # UVM_INFO testbench.sv(75) @ 0: uvm_test_top [test] Test Build Phase Executed
 # UVM_INFO testbench.sv(53) @ 0: uvm_test_top.e [env] Env Build Phase Executed
 # UVM_INFO testbench.sv(17) @ 0: uvm_test_top.e.drv [driver] Driver Build Phase Executed
