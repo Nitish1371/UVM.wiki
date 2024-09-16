@@ -6,3 +6,65 @@ A transaction in UVM is a class with properties for the signals, such as address
 ### 2.difference between uvm_transaction and uvm_sequence_item ?  
 * uvm_sequence_item extended from uvm_transaction only .....but ..in uvm_sequence_item class added more functionality to support sequence & sequencer features.  
 * uvm_sequence_item provides the hooks for sequencer and sequence , So you can generate transaction by using sequence and sequencer , and uvm_transaction provide only basic methods like do_print and do_record etc .
+
+###what is uvm_object--
+
+ 
+*The UVM object is a data structure used for testbench configuration and it is the base class available for component and sequence branch. The uvm_object provides methods like create, clone, copy, record, compare, print, etc.
+
+###uvm_report_object
+
+*The uvm_report_object provides reporting functionality for UVM. The message, error, or warning prints are very important for debugging purposes that are being facilitated by the uvm_report_object class.
+
+###Difference between UVM_OBJECT and UVM_COMPONENET.
+
+*UVM components are non-transient whereas UVM objects are transients.
+
+*UVM components are static in nature and exist throughout the simulation and UVM objects are dynamic in nature that has a limited lifetime in the simulation.
+
+*`uvm_component_utils and `uvm_object_utils macros are used for factory registration for UVM components and objects respectively. They can not be used interchangeably.
+
+*Default constructor for uvm_component has two arguments: name and parent
+*Default constructor for uvm_object has a single argument: name
+*These are hardcoded arguments for the constructor and the user is not allowed to change arguments along with factory usage.
+*Uvm_object use uvm_object_param_util() instead of uvm_component_param_util() to declare the classes in the factory. This macro is normally done right after the beginning of the class.
+*Uvm_objects doesn’t have build phase, components have it. All that is built in build phase exists from the start of the simulation until the end of simulation.
+*UVM_OBJECTS doesn’t have phases at all, only the new/constructor function is defined for them
+*Uvm_objects doesn’t have “parent” argument in the super.new(name) . Component have it super.new(name,parent). The same for create function. Objects do obj_t::type_id::create(“obj”); and components can do comp_t::type_id::create(“comp”,this); where this is obviously the parent of the created component.
+*Uvm_objects are dynamic objects that once created with “new” and only exist for a specific time in the simulation. They are eliminated once the scope of the task where they were created finish. On the other side, components are semi-static classes that exist from the beginning of the simulation until the end of simulation. In other words, uvm_objects are transient, such as transactions that are created when needed and disappear when not used anymore.
+
+###uvm_root
+
+*The uvm_root class is an implicit top-level class for all UVM components. It also controls the phase mechanism. The UVM automatically creates a single instance of the uvm_root class that is accessed by the uvm_top variable (global variable having uvm_pkg scope)
+Any component having a parent specified as null becomes a derived class of uvm_top.
+Manages phasing for all components.
+It searches for the component based on its hierarchical name using find and find_all methods.
+
+###UVM Transaction
+
+*UVM transaction is used for generating stimulus and its analysis. They are dynamic in nature The simple transactions can be derived from the uvm_transaction class. But sequence-specific transactions are recommended to derive from uvm_sequence_item.
+
+
+###Difference between uvm_object, uvm_transaction and uvm_sequence_item
+
+*The uvm_transaction class is inherited from uvm_object that adds additional information of a timing, notification events, and recording interface.
+*The uvm_sequence_item class is derived from the uvm_transaction class that adds basic functionality for sequence and sequence items like get_sequence_id, set_sequencer, get_sequence, etc.
+*uvm_sequence_item extended from uvm_transaction only .....but ..in uvm_sequence_item class added more functionality to support sequence & sequencer features.
+*uvm_sequence_item provides the hooks for sequencer and sequence , So you can generate transaction by using sequence and sequencer , and uvm_transaction provide only basic methods like print and copy  etc but in sequence_item class we can define do_print ,do_copy method also
+
+### get_name(), get_full_name,get_type_name();
+
+*If you use `uvm_info(get_full_name()…) then it will show the complete hierarchical path starting from tb_top.test.env… and so on till your object type in the output LOG file.
+*if you use get_type_name() then it will return only the class name irrespective of hierarchy.
+*If you use get_name() then it will return the string name you defined in the function new() constructor.
+
+###Factory_override-
+
+ factory.set_type_override_by_type(component_A::get_type(), component_B::get_type());
+ factory.set_type_override_by_name(component_A, component_B);
+
+ factory.set_inst_override_by_type(component_A::get_type(), component_B::get_type(),uvm_test_top.env.agent.*);
+factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agent.*);
+
+
+
