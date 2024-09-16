@@ -1,4 +1,7 @@
 ### fundamental  
+
+![image](https://github.com/user-attachments/assets/11b6dbf4-bb0b-435f-a8ce-3ba15573556f)
+
 **code**  
 
 ```
