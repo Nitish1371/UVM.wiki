@@ -72,7 +72,7 @@ virtual sequences in System Verilog (and UVM) provide a powerful way to manage t
 In Virtual sequencer have handle of physical sequencer and inside env class there is class assignment of phy seqr to virtual sequencer.
 and virtual sequencer have handle of physical seq and seqr and virtual seqr also and there is $case between v_seqr and m_sequencer and virtual seqr is assigned to physical seqr and we are starting the seqr inside this.
 
-""" class virtual_sequence extends uvm_sequence#(uvm_sequence_item);  
+ class virtual_sequence extends uvm_sequence#(uvm_sequence_item);  
       `uvm_object_utils(virtual_sequence)  
       virtual_sequencer v_seqr_h;  
     
