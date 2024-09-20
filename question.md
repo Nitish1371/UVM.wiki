@@ -66,5 +66,39 @@ It searches for the component based on its hierarchical name using find and find
  factory.set_inst_override_by_type(component_A::get_type(), component_B::get_type(),uvm_test_top.env.agent.*);
 factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agent.*);
 
+### 11.Virtual sequence and Virtual sequencer-
 
+virtual sequences in System Verilog (and UVM) provide a powerful way to manage the interaction between multiple sequences and components in a verification environment. Lets take example in Soc we have different-2 team top team and multiple sub-system team so if audio team want to run sequencer and seq then there is dependency b/w top and sub-system team bcz they will asked to the name of handle of seq so to avoid this dependency virtual seq is introduce.
+In Virtual sequencer have handle of physical sequencer and inside env class there is class assignment of phy seqr to virtual sequencer.
+and virtual sequencer have handle of physical seq and seqr and virtual seqr also and there is $case between v_seqr and m_sequencer and virtual seqr is assigned to physical seqr and we are starting the seqr inside this.
+
+""" class virtual_sequence extends uvm_sequence#(uvm_sequence_item);  
+      `uvm_object_utils(virtual_sequence)  
+      virtual_sequencer v_seqr_h;  
+    
+    function new(input string name="virtual_sequence");  
+      super.new(name);  
+     endfunction  
+    
+     uvm_sequencer#(transaction) seqr1_h;  
+     uvm_sequencer#(transaction) seqr2_h;  
+  
+     sequence1 s1;  
+     sequence2 s2;  
+     task body();  
+     if(!$cast(v_seqr_h,m_sequencer))  
+       `uvm_error(get_full_name(),"Virtual sequencer pointer casting failed")  
+  
+     seqr1_h = v_seqr_h.seq1_h;  
+     seqr2_h = v_seqr_h.seq2_h;  
+     s1=sequence1::type_id::create("s1");  
+     s2=sequence2::type_id::create("s2");  
+     repeat(2) begin  
+       s1.start(seqr1_h);  
+       s2.start(seqr2_h);  
+     end  
+  
+     endtask  
+  
+     endclass  """
 
