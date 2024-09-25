@@ -120,11 +120,11 @@ are executed. Finally, when in <UVM_SEQ_LIB_USER> mode, the
 next sequence to start. Users can override this method in subtypes to
 implement custom selection algorithms.
 
-```function int unsigned uvm_sequence_library::select_sequence(int unsigned max);
-  static int unsigned counter;
-  select_sequence = counter;
-  counter++;
-  if (counter >= max)
-    counter = 0;
-endfunction
+     function int unsigned uvm_sequence_library::select_sequence(int unsigned max);
+       static int unsigned counter;
+       select_sequence = counter;
+       counter++;
+       if (counter >= max)
+        counter = 0;
+     endfunction
 
