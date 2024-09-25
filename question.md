@@ -102,3 +102,29 @@ and virtual sequencer have handle of physical seq and seqr and virtual seqr also
   
      endclass  
 
+### UVM_SEQ_LIBARARY
+
+The ~uvm_sequence_library~ is a sequence that contains a list of registered
+ sequence types. It can be configured to create and execute these sequences
+any number of times using one of several modes of operation, including a
+user-defined mode.
+
+When started (as any other sequence), the sequence library will randomly
+select and execute a sequence from its ~sequences~ queue. If in
+<UVM_SEQ_LIB_RAND> mode, its <select_rand> property is randomized and used
+as an index into ~sequences~.  When in <UVM_SEQ_LIB_RANDC> mode, the
+<select_randc> property is used. When in <UVM_SEQ_LIB_ITEM> mode, only
+sequence items of the ~REQ~ type are generated and executed--no sequences
+are executed. Finally, when in <UVM_SEQ_LIB_USER> mode, the
+<select_sequence> method is called to obtain the index for selecting the
+next sequence to start. Users can override this method in subtypes to
+implement custom selection algorithms.
+
+```function int unsigned uvm_sequence_library::select_sequence(int unsigned max);
+  static int unsigned counter;
+  select_sequence = counter;
+  counter++;
+  if (counter >= max)
+    counter = 0;
+endfunction
+
