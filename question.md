@@ -128,3 +128,78 @@ implement custom selection algorithms.
         counter = 0;
      endfunction
 
+### UVM_PHASE
+
+# 1) Build Phase:  
+The build phases are executed at the start of the UVM Testbench simulation and their overall purpose is to construct, configure and connect the Testbench component hierarchy. All the build phase methods are functions and therefore execute in zero simulation time.
+
+# build:  
+Once the UVM Testbench root node component is constructed, the build phase starts to execute. It constructs the testbench component hierarchy from the top downwards. During the build phase uvm_components are indirectly constructed using the UVM factory.
+
+# connect:  
+The connect phase is used to make TLM connections between components or to assign handles to testbench resources. It has to occur after the build method so that Testbench component hierarchy could be in place and it works from the bottom-up of the hierarchy upwards.
+
+# end_of_elaboration:  
+The end_of_elaboration phase is used to make any final adjustments to the structure, configuration or connectivity of the Testbench before simulation starts. Its implementation can assume that the Testbench component hierarchy and inter-connectivity is in place. This phase executes bottom up.
+
+# 2) Run Phase:  
+The UVM Testbench stimulus is generated and executed during the run time phases which follows the build phases. Run phase was present in OVM as well but additional other phases were added to UVM to give finer run-time granularity for tests, scoreboard and other components.
+
+# start_of_simulation:  
+The start_of_simulation phase is a function which occurs before the time consuming part of the testbench begins. It is intended to be used for displaying banners; Testbench topology; or configuration information. It is called in bottom up order.
+
+# run phase:  
+The run phase occurs after the start_of_simulation phase and is used for the stimulus generation and checking activities of the Testbench. The run phase is implemented as a task, and all uvm_component run tasks are executed in parallel. Transactors such as driver and monitor will nearly always use this phase.
+
+# pre_reset:  
+pre_reset phase starts at the same time as the run phase. Its purpose is to take care of any activity that should occur before the reset. E.g. waiting for a power signal to go active.
+
+# reset:  
+As name indicates, reset phase is specially for DUT or Interface specific reset behavior. This phase would be used to generate reset to put the DUT/Interface into a default state.
+
+# post_reset:  
+This phase is intended for any activity required just after the reset phase.
+
+# pre_configure:  
+This phase is intended for anything that is required to prepare for the DUT configuration process after the DUT is out of reset.
+
+# configure:  
+configure phase is used to put the DUT into a known state before the stimulus could be applied to the DUT. For example – programming the control registers of the device for a particular test scenario.
+
+# post_configure:  
+This phase is intended to wait for the effect of the configuration to propagate through the DUT.
+
+# pre_main:  
+pre_main is used to ensure that all the components needed to generate the stimulus are ready to do so.
+
+#  main:  
+main phase is where the stimulus specified by the Test case is generated and applied to the DUT. It completes in two conditions: One is the stimulus gets exhausted and another is when timeout occurs. Sequences are started in this phase to generate the stimulus.
+
+#  post_main:  
+Used for any final act after the main phase.
+
+# pre_shutdown:  
+This phase is acts like a buffer to apply any stimulus before the shutdown phase starts.
+
+# shutdown:  
+The shutdown phase is to ensure that the effects of stimulus generated during the main phase has propagated through the DUT and that the resultant data has drained away. It might also be used to execute the time consuming sequences that read status registers.
+
+# post_shutdown:  
+post_shutdown is intended for any final activity before exiting the run phase. After it UVM Testbench starts the cleanup phase.
+
+# 3) Clean up Phase:  
+The clean up phases are used to extract information from Scoreboards and Functional Coverage Monitors to determine whether the test case has passed and/or reached its coverage goals. The clean up phases are implemented as functions and therefore take zero time to execute. They work from the bottom to the top of the component hierarchy.
+
+# extract:  
+The extract phase is used to retrieve and process information from Scoreboards and Functional Coverage Monitors. This may include the calculation of statistical information used by the report phase. This phase is usually used by Analysis side components.
+
+# check:  
+This phase is also used by the Analysis Components. This phase is used to check if the DUT behaved correctly and to find any error that may have occurred during the stimulus execution.
+
+# report:  
+The report phase is used to display the results of the simulation to the standard output or to write the results to file. This phase is usually used by Analysis Components.
+
+# final:  
+The final phase is used to complete any other outstanding actions that the Testbench has not already completed.
+
+
