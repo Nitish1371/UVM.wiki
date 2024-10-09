@@ -202,4 +202,15 @@ The report phase is used to display the results of the simulation to the standar
 * final:  
 The final phase is used to complete any other outstanding actions that the Testbench has not already completed.
 
+### what is wrapper means ??
 
+here are many different kinds of “wrappers” used in programming. In it used whenever you want or need to delegate access to a particular object.The uvm_config_db is a wrapper class that provides standardized access to variables of any type into a configuration database using a common set/get API. In this case, a wrapper object is used as a container that holds a handle to the config object. The config object is a class member of the wrapper object.
+
+### what is raied and drop objection. What happened when we do not use the raised and drop the objection. If we do not drop then what will be happen and how to trace which test is not drop.
+
+In test when we raised the objection then the uvm_component will start and all phase are co-ordinate to each other and drop objection means test is end all the phases are completed.
+But if did not drop the objection then test will be hung and 
+to find out we can use phase.phase_done.display_objections(); or during Simulation we can use the command line +UVM_OBJECTION_TRACE.
+
+Objections are not phases, they are flags that keep an existing phase active.
+if you do not implement objections your simulation will end prematurely at time 0.
