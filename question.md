@@ -215,31 +215,31 @@ to find out we can use phase.phase_done.display_objections(); or during Simulati
 Objections are not phases, they are flags that keep an existing phase active.
 if you do not implement objections your simulation will end prematurely at time 0.
 
-### configdb 
-1-uvm_config_db#(virtual dut_if)::set(null, "*", "vif", dif); 
-  uvm_config_db#(virtual dut_if)::set(this "*", "vif", dif);
+## configdb 
+1-     uvm_config_db#(virtual dut_if)::set(null, "*", "vif", dif);    
+       uvm_config_db#(virtual dut_if)::set(this "*", "vif", dif);   
 
-**Scope of Configuration:**
-First Line (null): The configuration is global and does not reference any specific instance. It can be accessed by any component in the testbench hierarchy.
-Second Line (this): The configuration is tied to the current instance, and while it is accessible to all child components, it is not global to the entire hierarchy.
+Scope of Configuration:  
+*First Line (null): The configuration is global and does not reference any specific instance. It can be accessed by any component in the testbench hierarchy.
+*Second Line (this): The configuration is tied to the current instance, and while it is accessible to all child components, it is not global to the entire hierarchy.
 
-**Intended Use:**
-Use the first line when you want to provide a configuration setting that any component in the testbench can access.
-Use the second line when you want to maintain some context about the source of the configuration, limiting it to the current instance and its descendants.
+Intended Use:
+*Use the first line when you want to provide a configuration setting that any component in the testbench can access.  
+*Use the second line when you want to maintain some context about the source of the configuration, limiting it to the current instance and its descendants.
 
-2- uvm_config_db#(virtual dut_if)::set(null, "*", "vif", dif);
-   uvm_config_db#(virtual dut_if)::set(null, "uvm_test_top*", "vif", dif);
+2-     uvm_config_db#(virtual dut_if)::set(null, "*", "vif", dif);    
+       uvm_config_db#(virtual dut_if)::set(null, "uvm_test_top*", "vif", dif);   
 
-**Scope of Access:**
+Scope of Access:
 
-First Line ("*"): The configuration is available globally to all components, regardless of their instance names.
-Second Line ("uvm_test_top*"): The configuration is restricted to components that match the name pattern, allowing for more controlled access.
+*First Line ("*"): The configuration is available globally to all components, regardless of their instance names.  
+*Second Line ("uvm_test_top*"): The configuration is restricted to components that match the name pattern, allowing for more controlled access.
 
-**Targeted Configuration:**
-The second line is useful when you want to provide specific configurations to a subset of components, making it easier to manage configurations in larger testbenches where not all components need to access the same settings.
+Targeted Configuration:
+*The second line is useful when you want to provide specific configurations to a subset of components, making it easier to manage configurations in larger testbenches where not all components need to access the same settings.
 
-4- uvm_config_db#(virtual dut_if)::get(this, "*", "vif", dif); 
-   uvm_config_db#(virtual dut_if)::get(this "", "vif", dif);
+4-       uvm_config_db#(virtual dut_if)::get(this, "*", "vif", dif);   
+         uvm_config_db#(virtual dut_if)::get(this "", "vif", dif);  
 
-The "*" wildcard in the second argument indicates that it will search through all descendant components (children) of the current instance that match the wildcard.
+*The "*" wildcard in the second argument indicates that it will search through all descendant components (children) of the current instance that match the wildcard. 
 The second argument is an empty string "", which indicates that the search should be limited to the current instance only. It does not look in any child components.
