@@ -243,3 +243,9 @@ The second line is useful when you want to provide specific configurations to a 
 
 The "*" wildcard in the second argument indicates that it will search through all descendant components (children) of the current instance that match the wildcard.   
 The second argument is an empty string "", which indicates that the search should be limited to the current instance only. It does not look in any child components.  
+
+## Why we need a factory registration.
+ 
+ 
+The `uvm_macro are use to  factory registration. When you define your own class that extends a UVM base class, using this macro automatically registers your class with the UVM factory.By registering components in the factory, you make them reusable across different testbenches.
+Using the create method allows you to instantiate your registered classes within the UVM framework. This is particularly helpful for overriding methods
