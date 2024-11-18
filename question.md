@@ -68,6 +68,7 @@ factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agen
 
 ### 11.Virtual sequence and Virtual sequencer-
 
+https://www.youtube.com/watch?v=PE-Vfq0VUkc  
 A virtual sequence is a sequence that does not directly generate transactions but is used to coordinate and initiate sequences on multiple sequencers. The virtual sequence is typically used in cases where you need to run sequences across multiple agents or components of a design, and you want to control them in a synchronized manner.  
 
 **Key Points:**  
