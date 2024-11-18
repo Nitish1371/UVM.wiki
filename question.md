@@ -68,6 +68,11 @@ factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agen
 
 ### 11.Virtual sequence and Virtual sequencer-
 
+A virtual sequence is a sequence that does not directly generate transactions but is used to coordinate and initiate sequences on multiple sequencers. The virtual sequence is typically used in cases where you need to run sequences across multiple agents or components of a design, and you want to control them in a synchronized manner.
+
+Key Points:
+Virtual Sequence acts as a controller for multiple sequences running on different sequencers.
+It doesn't generate or send data itself; rather, it initiates and controls the sequences that generate and send transactions.
 virtual sequences in System Verilog (and UVM) provide a powerful way to manage the interaction between multiple sequences and components in a verification environment. Lets take example in Soc we have different-2 team top team and multiple sub-system team so if audio team want to run sequencer and seq then there is dependency b/w top and sub-system team bcz they will asked to the name of handle of seq so to avoid this dependency virtual seq is introduce.
 In Virtual sequencer have handle of physical sequencer and inside env class there is class assignment of phy seqr to virtual sequencer.
 and virtual sequencer have handle of physical seq and seqr and virtual seqr also and there is $case between v_seqr and m_sequencer and virtual seqr is assigned to physical seqr and we are starting the seqr inside this.
