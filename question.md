@@ -256,3 +256,43 @@ The second argument is an empty string "", which indicates that the search shoul
  
 The `uvm_macro are use to  factory registration. When you define your own class that extends a UVM base class, using this macro automatically registers your class with the UVM factory.By registering components in the factory, you make them reusable across different testbenches.
 Using the create method allows you to instantiate your registered classes within the UVM framework. This is particularly helpful for overriding methods
+
+# For do_copy and copy methods why we are calling copy() for both method why not do_copy().
+
+----------------uvm_object-----------------------------------------------
+ 
+                   function void uvm_object::copy (uvm_object rhs);
+                   //For cycle checking
+                      static int depth;
+                     if((rhs !=null)  && (uvm_global_copy_map.get(rhs) != null)) begin
+                      return;
+                      end
+ 
+                    if(rhs==null) begin
+                      uvm_report_warning("NULLCP", "A null object was supplied to copy; copy is ignored", UVM_NONE);
+                      return;
+                    end
+ 
+                   uvm_global_copy_map.set(rhs, this); 
+                    ++depth;
+ 
+                   __m_uvm_field_automation(rhs, UVM_COPY, "");
+                    do_copy(rhs);
+ 
+                    --depth;
+                    if(depth==0) begin
+                     uvm_global_copy_map.clear();
+                    end
+                  endfunction
+ 
+                function void uvm_object::do_copy (uvm_object rhs);
+                 return;
+                 endfunction
+
+----------------------------------------- explanation----------------   
+uvm_object me copy function define hota hain so when we call obj1.copy(obj2) then ye copy call krta hain and aur copy ho jata hain.   
+ 
+but do_copy me bhi hmlog copy() call krte hai kuki tum dekho uper function me jb copy call hua to uske anadr hi do_copy() bhi call ho rha hain isiliye do_copy me bhi copy() likhte hain and.   
+and do_copy() isiliye nhi call krte kuki uvm_object me do_copy bas uvm_callback method hain usme bas nam diya gya hai khuch define nhi hain uper ke code me dekh skte ho.   
+ 
+ye maine code UVM_LRM se liye hain UVM_OBJECT class ka jo uvm_factory me hain   
