@@ -295,4 +295,4 @@ uvm_object me copy function define hota hain so when we call obj1.copy(obj2) the
 but do_copy me bhi hmlog copy() call krte hai kuki tum dekho uper function me jb copy call hua to uske anadr hi do_copy() bhi call ho rha hain isiliye do_copy me bhi copy() likhte hain and.   
 and do_copy() isiliye nhi call krte kuki uvm_object me do_copy bas uvm_callback method hain usme bas nam diya gya hai khuch define nhi hain uper ke code me dekh skte ho.   
  
-ye maine code UVM_LRM se liye hain UVM_OBJECT class ka jo uvm_factory me hain   
+  
