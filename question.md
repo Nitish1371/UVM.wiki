@@ -1,7 +1,7 @@
 #  uvm base_class 
 ### 1. What is a UVM transaction?  
 
-A transaction in UVM is a class with properties for the signals, such as address and data, plus extra information such as errors or delays. This is great for sending in one piece of stimulus, but you can’t verify a design with a single transaction. You need groups of related transactions.  
+A UVM Transaction represents data items that are processed by the verification environment. It contains the packet of information in form of variables to hold values to send to the DUT or receive from the DUT. While uvm_transaction provides basic methods for timing, recording, and printing  
  
 ### 2.difference between uvm_transaction and uvm_sequence_item ?  
 * uvm_sequence_item extended from uvm_transaction only .....but ..in uvm_sequence_item class added more functionality to support sequence & sequencer features.  
