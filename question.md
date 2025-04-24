@@ -26,6 +26,11 @@ A UVM Transaction represents data items that are processed by the verification e
 
 * Default constructor for uvm_component has two arguments: name and parent
 * Default constructor for uvm_object has a single argument: name
+
+   Reason: ( uvm_component is part of the UVM hierarchy, meaning components are structured in a tree-like organization. Each uvm_component needs a parent 
+             component to establish its place in the hierarchy.   
+             uvm_object is a non-hierarchical entity that does not need a parent.
+             Objects like transactions, configurations, and sequence items exist independently.  
 * These are hardcoded arguments for the constructor and the user is not allowed to change arguments along with factory usage.
 * Uvm_object use uvm_object_param_util() instead of uvm_component_param_util() to declare the classes in the factory. This macro is normally done right after the beginning of the class.
 * Uvm_objects doesn’t have build phase, components have it. All that is built in build phase exists from the start of the simulation until the end of simulation.
