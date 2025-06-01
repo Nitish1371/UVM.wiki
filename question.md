@@ -114,6 +114,10 @@ and virtual sequencer have handle of physical seq and seqr and virtual seqr also
   
      endclass  
 
+### m_sequencer and p_sequencer   
+
+https://asic4u.wordpress.com/2015/12/31/m_sequencer-p_sequencer-difference/   
+
 ### UVM_SEQ_LIBARARY
 
 The ~uvm_sequence_library~ is a sequence that contains a list of registered
