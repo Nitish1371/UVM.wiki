@@ -64,12 +64,37 @@ It searches for the component based on its hierarchical name using find and find
 * If you use get_name() then it will return the string name you defined in the function new() constructor.
 
 ### 10.Factory_override-
+Simple Definition
 
- factory.set_type_override_by_type(component_A::get_type(), component_B::get_type());
- factory.set_type_override_by_name(component_A, component_B);
+Factory override is a UVM feature that allows you to replace one class with another class at runtime without modifying the original testbench code.
 
- factory.set_inst_override_by_type(component_A::get_type(), component_B::get_type(),uvm_test_top.env.agent.*);
-factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agent.*);
+Even Simpler Definition
+
+   "Factory override lets us change the type of object created by the factory without changing the source code."
+
+Why do we need Factory Override?
+
+Suppose your environment creates a normal packet:
+
+      Packet pkt;
+
+      pkt = Packet::type_id::create("pkt");
+
+Now, for a new test, you want to use an ErrorPacket instead of Packet.
+
+Without factory override, you would modify the code:
+
+       pkt = ErrorPacket::type_id::create("pkt");
+
+Imagine Packet is created in 100 places.
+
+You would have to change all 100 places.  
+
+**factory.set_type_override_by_type(component_A::get_type(), component_B::get_type());**     
+**factory.set_type_override_by_name(component_A, component_B);**    
+
+**factory.set_inst_override_by_type(component_A::get_type(), component_B::get_type(),uvm_test_top.env.agent.*);**       
+**factory.set_inst_override_by_name(component_A, component_B,uvm_test_top.env.agent.*)**;       
 
 ### 11.Virtual sequence and Virtual sequencer-
 
