@@ -266,6 +266,28 @@ The report phase is used to display the results of the simulation to the standar
 
 * final:  
 The final phase is used to complete any other outstanding actions that the Testbench has not already completed.
+               
+                 BUILD      → Top ↓ Bottom
+
+                 RUN        → Parallel
+
+                 CONNECT    → Bottom ↑ Top
+                 EOE        → Bottom ↑ Top
+                 SOS        → Bottom ↑ Top
+                 EXTRACT    → Bottom ↑ Top
+                 CHECK      → Bottom ↑ Top
+                 REPORT     → Bottom ↑ Top
+
+                FINAL      → Top ↓ Bottom
+
+### Why is build_phase Top → Bottom?
+Simple Answer
+
+* A child component cannot build itself until its parent has created it. Therefore, the parent must execute build_phase() first
+* "build_phase executes from top to bottom because each parent component is responsible for creating its child components using the factory. If build_phase were bottom to top, the simulator would attempt to execute a child's build_phase() before the parent had created that child object, which is impossible. Therefore, top-down execution is required to construct the UVM component hierarchy correctly." 
+
+### Why connect phase is bottom-top ??
+* connect_phase is bottom-up because all components already exist, and child components complete their own connection-related setup before parent components connect or configure the overall hierarchy. This ensures that when a parent performs connections, all child components are fully initialized and ready."  
 
 ### what is wrapper means ??
 
