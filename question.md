@@ -328,8 +328,8 @@ The second line is useful when you want to provide specific configurations to a 
 4-       uvm_config_db#(virtual dut_if)::get(this, "*", "vif", dif);   
          uvm_config_db#(virtual dut_if)::get(this "", "vif", dif);  
 
-The "*" wildcard in the second argument indicates that it will search through all descendant components (children) of the current instance that match the wildcard.   
-The second argument is an empty string "", which indicates that the search should be limited to the current instance only. It does not look in any child components.  
+* The "*" wildcard in the second argument indicates that it will search through all descendant components (children) of the current instance that match the wildcard.Means if get in agent then search into the driver, mon,senqr
+* The second argument is an empty string "", which indicates that the search should be limited to the current instance only. It does not look in any child components. It search upper hier like get in agent then search into the env,test and top 
 
 ## Why we need a factory registration.
  
